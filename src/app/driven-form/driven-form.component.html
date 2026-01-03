@@ -1,0 +1,47 @@
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6 offset-3">
+            <div class="card">
+                <div class="card-body">
+                    <form #signUpForm="ngForm">
+                        <div class="form-group">
+                            <label for="userName">userName</label>
+                            <input required ngModel name="userName" type="text" #userName="ngModel" class="form-control"
+                                minlength="6" />
+                            <strong class="text-danger" *ngIf="userName.touched && userName.hasError('required')">
+                                userName is required filed !!!
+                            </strong>
+                            <strong class="text-danger" *ngIf="userName.dirty && userName.hasError('minlength')">
+                                userName must be 6 character
+                            </strong>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">email</label>
+                            <input pattern="[a-zA-Z0-9._-]{1,}@[a-zA-Z.]{2,}[.]{1}[a-zA-Z]{2,}" type="text" required
+                                ngModel name="email" #email="ngModel" class="form-control">
+                            <strong class="text-danger" *ngIf="email.touched&&email.hasError('required')">email is
+                                required
+                                field</strong>
+                            <strong class="text-danger" *ngIf="email.dirty&&email.hasError('pattern')">email must have
+                                abc@email.com</strong>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">password</label>
+                            <input type="text" ngModel #password="ngModel"
+                                pattern="[A-Z][a-z]{2}@[0-9]{4}" minlength=" 6" maxlength="12" name="password"
+                                required class="form-control">
+                            <strong class="text-danger" *ngIf="password.touched&&password.hasError('required')">password
+                                must be
+                                required field</strong>
+                            <strong class="text-danger" *ngIf="password.dirty&&password.hasError('minlength')"></strong>
+                            <strong class="text-danger" *ngIf="password.dirty&&password.hasError('pattern')">password
+                                must
+                                have format Abc@1234 minlength 6 and maxlength 12</strong>
+                        </div>
+                        <button class="btn btn-primary btn-sm btn-block" (click)="onSubmit()">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
